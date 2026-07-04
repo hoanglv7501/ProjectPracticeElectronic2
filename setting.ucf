@@ -1,0 +1,30 @@
+# Clock configuration - 100MHz Onboard Oscillator
+NET "clk"       LOC = "AH15" | IOSTANDARD = LVCMOS33;
+NET "clk"       PERIOD = 10 ns HIGH 50%;
+
+# Reset Pin configuration - Center Pushbutton 
+NET "reset_n"   LOC = "AJ6"  | IOSTANDARD = LVCMOS33;
+
+# 16x2 Character LCD Control Line Map
+NET "rs"        LOC = "J17"  | IOSTANDARD = LVCMOS25 | DRIVE = 2 | SLEW = SLOW;
+NET "rw"        LOC = "AC10" | IOSTANDARD = LVCMOS33 | DRIVE = 2 | SLEW = SLOW;
+NET "e"         LOC = "AC9"  | IOSTANDARD = LVCMOS33 | DRIVE = 2 | SLEW = SLOW;
+
+# 4-Bit Data Bus Map (Mapped to higher order data bits DB4 to DB7)
+NET "lcd_d<0>"  LOC = "T9"   | IOSTANDARD = LVCMOS33 | DRIVE = 2 | SLEW = SLOW; # LCD_DB4
+NET "lcd_d<1>"  LOC = "G7"   | IOSTANDARD = LVCMOS33 | DRIVE = 2 | SLEW = SLOW; # LCD_DB5
+NET "lcd_d<2>"  LOC = "G6"   | IOSTANDARD = LVCMOS33 | DRIVE = 2 | SLEW = SLOW; # LCD_DB6
+NET "lcd_d<3>"  LOC = "T11"  | IOSTANDARD = LVCMOS33 | DRIVE = 2 | SLEW = SLOW; # LCD_DB7
+
+# DIP Switch (8-bit)
+NET "dip_switch<0>" LOC = "P1" | IOSTANDARD = LVCMOS33;
+NET "dip_switch<1>" LOC = "P2" | IOSTANDARD = LVCMOS33;
+NET "dip_switch<2>" LOC = "P3" | IOSTANDARD = LVCMOS33;
+NET "dip_switch<3>" LOC = "P4" | IOSTANDARD = LVCMOS33;
+NET "dip_switch<4>" LOC = "P5" | IOSTANDARD = LVCMOS33;
+NET "dip_switch<5>" LOC = "P6" | IOSTANDARD = LVCMOS33;
+NET "dip_switch<6>" LOC = "P7" | IOSTANDARD = LVCMOS33;
+NET "dip_switch<7>" LOC = "P8" | IOSTANDARD = LVCMOS33;
+
+# Pushbutton
+NET "btn" LOC = "P9" | IOSTANDARD = LVCMOS33;

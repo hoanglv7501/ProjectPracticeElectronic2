@@ -1,0 +1,6 @@
+- Top level is `impl.v`: it captures `dip_switch` on debounced `button_press` edges and drives the LCD.
+- `main.v` is a simple combinational 8x8 -> 16 multiplier module named `main`.
+- `button_pressed.v` defines module `button_press` with synchronizer, debounce, and rising-edge pulse output.
+- `lcd_controller.v` is the reusable 16x2 LCD driver; it accepts two 128-bit line buffers and refreshes the display.
+- `setting.ucf` already maps `clk`, `reset_n`, `rs`, `rw`, `e`, `lcd_d<3:0>`, `dip_switch<7:0>`, and `btn`.
+- No external RAM is needed for this design; the working state fits in registers and LCD line buffers.
